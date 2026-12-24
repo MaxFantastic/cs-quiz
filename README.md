@@ -90,7 +90,8 @@ git push -u origin main
   }
   ```
 
-- **更新后避免旧离线缓存**：每次发布新版本时，把 `sw.js` 中的 `const CACHE = 'ics-quiz-v2'` 递增为 `ics-quiz-v3`、`v4`……再推送。
+- **更新后避免旧离线缓存**：每次发布新版本时，把 `sw.js` 中的 `const CACHE = 'ics-quiz-v3'` 递增为 `ics-quiz-v4`、`v5`……再推送。
+- **主屏幕 App 仍显示旧版**：先确认 GitHub Pages 部署完成、仓库根目录是最新文件；旧版 Service Worker 和 HTTP 缓存不会因为关闭后台而清除。新版本上线后等待约 10 分钟，连续重新打开 App 一两次即可；仍不生效时在 iPhone「设置 → App → Safari 浏览器 → 高级 → 网站数据」中删除该站点数据（只删除主屏幕图标不会清除缓存）。v3 起已强制绕过 HTTP 缓存并自动接管刷新，后续更新无需手动清理。
 - **换配色**：编辑 `styles.css` 顶部的 `:root` 变量（`--navy`、`--blue`、`--amber` 等）。
 - **题库数据由谁提供**：页面只加载 `questions.js`；`data/questions.json` 是同内容备份，不会自动被页面读取。
 

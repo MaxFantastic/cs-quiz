@@ -1008,7 +1008,18 @@
     paint();
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
+        let controlled = !!navigator.serviceWorker.controller;
+        let reloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (!controlled) { controlled = true; return; }
+          if (reloading) return;
+          if (screen === 'quiz' && session) return;
+          reloading = true;
+          window.location.reload();
+        });
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+          .then(function (reg) { return reg.update(); })
+          .catch(function () {});
       });
     }
   }

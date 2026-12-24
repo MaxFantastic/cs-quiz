@@ -90,7 +90,7 @@ git push -u origin main
   }
   ```
 
-- **更新后避免旧离线缓存**：每次发布新版本时，把 `sw.js` 中的 `const CACHE = 'ics-quiz-v1'` 改成 `ics-quiz-v2`、`v3`……再推送。
+- **更新后避免旧离线缓存**：每次发布新版本时，把 `sw.js` 中的 `const CACHE = 'ics-quiz-v2'` 递增为 `ics-quiz-v3`、`v4`……再推送。
 - **换配色**：编辑 `styles.css` 顶部的 `:root` 变量（`--navy`、`--blue`、`--amber` 等）。
 - **题库数据由谁提供**：页面只加载 `questions.js`；`data/questions.json` 是同内容备份，不会自动被页面读取。
 
